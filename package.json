@@ -1,0 +1,19 @@
+{
+  "name": "auto-naming-rex-panes",
+  "version": "0.1.0",
+  "description": "Pi extension that names new Rex panes and tabs from the agent's first turn",
+  "keywords": [
+    "pi-package",
+    "rex"
+  ],
+  "license": "MIT",
+  "pi": {
+    "extensions": [
+      "./extensions/rex-pane-name.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  }
+}
