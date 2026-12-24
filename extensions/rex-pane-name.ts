@@ -63,7 +63,7 @@ export default function rexPaneName(pi: ExtensionAPI) {
     if (!needsName) return;
     if (ctx?.mode && ctx.mode !== "tui") return;
     const hint =
-      'This session runs in an unnamed Rex pane. Before doing anything else in this turn, call name_rex_pane once with a 2-4 word lowercase task label for what the user is asking (for example "disk cleanup" or "GAK account picker"). Then continue normally. Do not ask the user what to name it.';
+      'This session runs in an unnamed Rex pane. Before doing anything else in this turn, call name_rex_pane once with a 2-4 word task label in normal capitalization (sentence case), preserving proper nouns and acronyms (for example "Disk cleanup" or "GAK account picker"). Do not make the label all lowercase. Then continue normally. Do not ask the user what to name it.';
     const result: { systemPrompt?: string; message?: any } = {};
     const sections = event?.systemPromptOptions?.sections;
     if (sections) {
@@ -86,10 +86,10 @@ export default function rexPaneName(pi: ExtensionAPI) {
       "Rename this Rex pane and its tab to a short task label. Only available inside a Rex terminal. Leaves labels that were set by hand alone unless force is true.",
     promptSnippet: "Rename this Rex pane and tab to a short task label",
     promptGuidelines: [
-      "You MUST call name_rex_pane in your first turn before answering, with a 2-4 word lowercase topic label (for example \"disk cleanup\" or \"GAK account picker\"). Do not call name_rex_pane again unless the task changes or the user asks.",
+      "You MUST call name_rex_pane in your first turn before answering, with a 2-4 word topic label in normal capitalization (sentence case), preserving proper nouns and acronyms (for example \"Disk cleanup\" or \"GAK account picker\"). Do not make the label all lowercase. Do not call name_rex_pane again unless the task changes or the user asks.",
     ],
     parameters: Type.Object({
-      label: Type.String({ description: "Short task label, 2 to 4 words" }),
+      label: Type.String({ description: "Short task label, 2 to 4 words, in normal capitalization" }),
       force: Type.Optional(
         Type.Boolean({
           description: "Overwrite a label that was set by hand",
